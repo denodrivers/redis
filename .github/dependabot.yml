@@ -6,3 +6,5 @@ updates:
       interval: "monthly"
     cooldown:
       default-days: 1
+    commit-message:
+      prefix: "deps(ci)"
