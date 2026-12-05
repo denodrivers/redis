@@ -394,6 +394,10 @@ export interface RedisCommands {
   decrby(key: string, decrement: number): Promise<Integer>;
   get(key: string): Promise<Bulk>;
   getbit(key: string, offset: number): Promise<Integer>;
+  /**
+   * @see {@link https://redis.io/docs/latest/commands/getex/ | GETEX}
+   */
+  getex(key: string): Promise<Bulk>;
   getrange(key: string, start: number, end: number): Promise<BulkString>;
   getset(key: string, value: RedisValue): Promise<Bulk>;
   incr(key: string): Promise<Integer>;

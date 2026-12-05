@@ -883,6 +883,10 @@ class RedisImpl implements Redis {
     return this.execIntegerReply("GETBIT", key, offset);
   }
 
+  getex(_key: string) {
+    return Promise.resolve("Not implemented");
+  }
+
   getrange(key: string, start: number, end: number) {
     return this.execBulkReply<BulkString>("GETRANGE", key, start, end);
   }

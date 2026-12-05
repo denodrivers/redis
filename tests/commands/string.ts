@@ -109,6 +109,17 @@ export function stringTests(
     assertEquals(await client.getbit("key", 2), 1);
   });
 
+  describe("getex", () => {
+    it("returns the value of the key", async () => {
+      const key = "id";
+      const value = "12345";
+      await client.set(key, value);
+
+      const actual = await client.getex(key);
+      assertEquals(actual, value);
+    });
+  });
+
   it("getrange", async () => {
     await client.set("key", "Hello world!");
     const v = await client.getrange("key", 6, 10);
