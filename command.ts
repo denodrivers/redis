@@ -172,6 +172,19 @@ export interface SetOpts {
    */
   get?: boolean;
 }
+/** Additional arguments for `GETEX`. */
+export interface GetexOpts {
+  /** Sets `EX` argument. */
+  ex?: number;
+  /** Sets `PX` argument. */
+  px?: number;
+  /** Sets `EXAT` argument. */
+  exat?: number;
+  /** Sets `PXAT` argument. */
+  pxat?: number;
+  /** Sets `PERSIST` argument. */
+  persist?: boolean;
+}
 /** Return type for {@linkcode RedisCommands.set} */
 export type SetReply<T extends SetOpts | SetWithModeOpts> = T extends
   { get: true } ? SimpleString | BulkNil
@@ -394,6 +407,10 @@ export interface RedisCommands {
   decrby(key: string, decrement: number): Promise<Integer>;
   get(key: string): Promise<Bulk>;
   getbit(key: string, offset: number): Promise<Integer>;
+  /**
+   * @see {@link https://redis.io/docs/latest/commands/getex/ | GETEX}
+   */
+  getex(key: string, opts?: GetexOpts): Promise<Bulk>;
   getrange(key: string, start: number, end: number): Promise<BulkString>;
   getset(key: string, value: RedisValue): Promise<Bulk>;
   incr(key: string): Promise<Integer>;

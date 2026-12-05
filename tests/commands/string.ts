@@ -109,6 +109,97 @@ export function stringTests(
     assertEquals(await client.getbit("key", 2), 1);
   });
 
+  describe("getex", () => {
+    it("returns the value of the key", async () => {
+      const key = "id";
+      const value = "12345";
+      await client.set(key, value);
+
+      const reply = await client.getex(key);
+      assertEquals(reply, value);
+    });
+
+    it("supports `EX` argument", async () => {
+      const key = "some-key";
+      const value = "foo";
+      await client.set(key, value);
+
+      const ex = 10;
+      const reply = await client.getex(key, { ex });
+      assertEquals(reply, value);
+
+      const ttl = await client.ttl(key);
+      assertLessOrEqual(ttl, ex);
+      assertGreater(ttl, 0);
+    });
+
+    it("supports `PX` argument", async () => {
+      const key = "name";
+      const value = "bar";
+      await client.set(key, value);
+
+      const px = 1000;
+      const reply = await client.getex(key, { px });
+      assertEquals(reply, value);
+
+      const ttl = await client.pttl(key);
+      assertLessOrEqual(ttl, px);
+      assertGreater(ttl, 0);
+    });
+
+    it("supports `EXAT` argument", async () => {
+      const key = "name";
+      const value = "baz";
+      await client.set(key, value);
+
+      const now = new Date();
+      const ex = new Date();
+      ex.setDate(now.getDate() + 1);
+      const reply = await client.getex(key, {
+        exat: Math.floor(ex.valueOf() / 1000),
+      });
+      assertEquals(reply, value);
+
+      const ttl = await client.ttl(key);
+      const oneDay = 86400;
+      assertLessOrEqual(ttl, oneDay);
+      assertGreater(ttl, oneDay - 5);
+    });
+
+    it("supports `PXAT` argument", async () => {
+      const key = "name";
+      const value = "baz";
+      await client.set(key, value);
+
+      const now = new Date();
+      const ex = new Date();
+      ex.setDate(now.getDate() + 1);
+      const reply = await client.getex(key, {
+        pxat: ex.valueOf(),
+      });
+      assertEquals(reply, value);
+
+      const ttl = await client.ttl(key);
+      const oneDay = 86400;
+      assertLessOrEqual(ttl, oneDay);
+      assertGreater(ttl, oneDay - 5);
+    });
+
+    it("supports `PERSIST` argument", async () => {
+      const key = "id";
+      const value = "345";
+      await client.set(key, value, { ex: 5 });
+
+      const reply = await client.getex(key, {
+        persist: true,
+      });
+      assertEquals(reply, value);
+
+      const ttl = await client.ttl(key);
+      assertLessOrEqual(ttl, -1);
+    });
+  });
+
   it("getrange", async () => {
     await client.set("key", "Hello world!");
     const v = await client.getrange("key", 6, 10);
