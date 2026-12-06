@@ -13,6 +13,7 @@ import type {
   ClusterSetSlotSubcommand,
   GeoRadiusOpts,
   GeoUnit,
+  GetexOpts,
   HelloOpts,
   HRandfieldOpts,
   HScanOpts,
@@ -881,6 +882,24 @@ class RedisImpl implements Redis {
 
   getbit(key: string, offset: number) {
     return this.execIntegerReply("GETBIT", key, offset);
+  }
+
+  getex(key: string, opts?: GetexOpts) {
+    const args = [];
+    if (opts) {
+      if (opts.ex != null) {
+        args.push("EX", opts.ex);
+      } else if (opts.px != null) {
+        args.push("PX", opts.px);
+      } else if (opts.exat != null) {
+        args.push("EXAT", opts.exat);
+      } else if (opts.pxat != null) {
+        args.push("PXAT", opts.pxat);
+      } else if (opts.persist) {
+        args.push("PERSIST");
+      }
+    }
+    return this.execBulkReply("GETEX", key, ...args);
   }
 
   getrange(key: string, start: number, end: number) {
