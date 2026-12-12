@@ -408,6 +408,11 @@ export interface RedisCommands {
   get(key: string): Promise<Bulk>;
   getbit(key: string, offset: number): Promise<Integer>;
   /**
+   * @see {@link https://redis.io/docs/latest/commands/getdel/ | GETDEL}
+   * @since Redis 6.2.0
+   */
+  getdel(key: string): Promise<Bulk>;
+  /**
    * @see {@link https://redis.io/docs/latest/commands/getex/ | GETEX}
    */
   getex(key: string, opts?: GetexOpts): Promise<Bulk>;

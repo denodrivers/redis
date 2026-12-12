@@ -109,6 +109,18 @@ export function stringTests(
     assertEquals(await client.getbit("key", 2), 1);
   });
 
+  describe("getdel", () => {
+    it("returns the value of the key and deletes it", async () => {
+      const key = "some-key";
+      const value = "foobar";
+      await client.set(key, value);
+
+      const reply = await client.getdel(key);
+      assertEquals(reply, value);
+      assertEquals(await client.exists(key), 0);
+    });
+  });
+
   describe("getex", () => {
     it("returns the value of the key", async () => {
       const key = "id";

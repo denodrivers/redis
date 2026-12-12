@@ -884,6 +884,10 @@ class RedisImpl implements Redis {
     return this.execIntegerReply("GETBIT", key, offset);
   }
 
+  getdel(key: string) {
+    return this.execBulkReply("GETDEL", key);
+  }
+
   getex(key: string, opts?: GetexOpts) {
     const args = [];
     if (opts) {
