@@ -414,6 +414,7 @@ export interface RedisCommands {
   getdel(key: string): Promise<Bulk>;
   /**
    * @see {@link https://redis.io/docs/latest/commands/getex/ | GETEX}
+   * @since Redis 6.2.0
    */
   getex(key: string, opts?: GetexOpts): Promise<Bulk>;
   getrange(key: string, start: number, end: number): Promise<BulkString>;
