@@ -155,20 +155,20 @@ export interface SetOpts {
   /**
    * Sets `EXAT` option.
    *
-   * `EXAT` option was added in Redis v6.2.
+   * @since `EXAT` option was added in Redis v6.2.
    */
   exat?: number;
   /**
    * Sets `PXAT` option.
    *
-   * `PXAT` option was added in Redis v6.2.
+   * @since `PXAT` option was added in Redis v6.2.
    */
   pxat?: number;
   keepttl?: boolean;
   /**
    * Enables `GET` option.
    *
-   * `GET` option was added in Redis v6.2.
+   * @since `GET` option was added in Redis v6.2.
    */
   get?: boolean;
 }
