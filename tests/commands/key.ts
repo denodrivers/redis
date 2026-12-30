@@ -27,6 +27,10 @@ export function keyTests(
   beforeEach(async () => {
     await client.flushdb();
   });
+  const getOpts = () => ({
+    hostname: "127.0.0.1",
+    port: getServer().port,
+  });
 
   it("del", async () => {
     let s = await client.set("key1", "fuga");
