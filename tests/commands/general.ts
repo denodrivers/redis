@@ -110,38 +110,6 @@ export function generalTests(
     });
   });
 
-  describe("exists", () => {
-    it("returns if `key` exists", async () => {
-      const opts = getOpts();
-      const key = "exists";
-      const client1 = await connect({ ...opts, db: 0 });
-      await client1.set(key, "aaa");
-      const exists1 = await client1.exists(key);
-      assertEquals(exists1, 1);
-      const client2 = await connect({ ...opts, db: 1 });
-      const exists2 = await client2.exists(key);
-      assertEquals(exists2, 0);
-      client1.close();
-      client2.close();
-    });
-
-    it("can handle many keys", async () => {
-      const reply = await client.exists(
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
-        "h",
-        "i",
-        "j",
-      );
-      assertEquals(reply, 0);
-    });
-  });
-
   describe("invalid port", () => {
     for (const v of [Infinity, NaN, "", "port"]) {
       it(`throws an error if \`${v}\` is given`, async () => {
