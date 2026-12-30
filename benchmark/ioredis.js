@@ -8,5 +8,5 @@ redis.on("connect", async () => {
     driver: "ioredis",
   });
 
-  redis.disconnect();
+  await redis.quit();
 });
