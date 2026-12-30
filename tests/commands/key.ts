@@ -3,7 +3,13 @@ import {
   assertArrayIncludes,
   assertEquals,
 } from "../../deps/std/assert.ts";
-import { afterAll, beforeAll, beforeEach, it } from "../../deps/std/testing.ts";
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  it,
+} from "../../deps/std/testing.ts";
 import type { Connector, TestServer } from "../test_util.ts";
 import type { Redis } from "../../mod.ts";
 
@@ -20,6 +26,10 @@ export function keyTests(
 
   beforeEach(async () => {
     await client.flushdb();
+  });
+  const getOpts = () => ({
+    hostname: "127.0.0.1",
+    port: getServer().port,
   });
 
   it("del", async () => {
@@ -39,12 +49,36 @@ export function keyTests(
     assertEquals(await client.get("key"), "hello");
   });
 
-  it("exists", async () => {
-    const none = await client.exists("none", "none2");
-    assertEquals(none, 0);
-    await client.set("exists", "aaa");
-    const exists = await client.exists("exists", "none");
-    assertEquals(exists, 1);
+  describe("exists", () => {
+    it("returns if `key` exists", async () => {
+      const opts = getOpts();
+      const key = "exists";
+      const client1 = await connect({ ...opts, db: 0 });
+      await client1.set(key, "aaa");
+      const exists1 = await client1.exists(key);
+      assertEquals(exists1, 1);
+      const client2 = await connect({ ...opts, db: 1 });
+      const exists2 = await client2.exists(key);
+      assertEquals(exists2, 0);
+      client1.close();
+      client2.close();
+    });
+
+    it("can handle many keys", async () => {
+      const reply = await client.exists(
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+      );
+      assertEquals(reply, 0);
+    });
   });
 
   it("expire", async () => {
