@@ -9,6 +9,6 @@
   "private": true,
   "devDependencies": {
     "benny": "^3.7.1",
-    "ioredis": "^4.22.0"
+    "ioredis": "^6.2.0"
   }
 }
