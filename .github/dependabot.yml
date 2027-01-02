@@ -8,3 +8,11 @@ updates:
       default-days: 1
     commit-message:
       prefix: "deps(ci)"
+  - package-ecosystem: "npm"
+    directory: "/benchmark"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 1
+    commit-message:
+      prefix: "deps(dev)"
